@@ -1,0 +1,35 @@
+# Dependencies / Build
+node_modules/
+dist/
+package/
+*.zip
+
+# EasyServerMC runtime data (servers, worlds, backups, Java, logs)
+EasyServerMC-Daten/
+data/
+data-dev/
+servers/
+backups/
+java/
+velocity/
+*.log
+logs/
+
+# Secrets / local configuration
+.env
+.env.*
+*.secret
+forwarding.secret
+state.json
+state.json.bak
+
+# Test data
+test/data-*/
+test-results.json
+*-e2e-results.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
