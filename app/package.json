@@ -1,0 +1,9 @@
+{
+  "name": "easyservermc",
+  "productName": "EasyServerMC",
+  "version": "6.0.0",
+  "description": "EasyServerMC (ESMC) - Minecraft Server Dashboard",
+  "main": "main.js",
+  "author": "EasyServerMC",
+  "license": "MIT"
+}

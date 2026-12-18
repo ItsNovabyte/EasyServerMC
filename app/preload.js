@@ -1,0 +1,48 @@
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
+async function call(name, ...args) {
+  const r = await ipcRenderer.invoke(name, ...args);
+  if (!r.ok) throw new Error(r.error);
+  return r.value;
+}
+contextBridge.exposeInMainWorld('esmc', {
+  getState: () => call('getState'),
+  createServer: cfg => call('createServer', cfg),
+  updateServer: (id, cfg) => call('updateServer', id, cfg),
+  deleteServer: id => call('deleteServer', id),
+  startServer: id => call('startServer', id),
+  stopServer: id => call('stopServer', id),
+  restartServer: id => call('restartServer', id),
+  killServer: id => call('killServer', id),
+  sendCommand: (id, cmd) => call('sendCommand', id, cmd),
+  getLog: id => call('getLog', id),
+  listVersions: type => call('listVersions', type),
+  listFiles: (id, rel) => call('listFiles', id, rel),
+  readText: (id, rel) => call('readText', id, rel),
+  writeText: (id, rel, text) => call('writeText', id, rel, text),
+  deleteFile: (id, rel) => call('deleteFile', id, rel),
+  uploadFiles: (id, rel, paths) => call('uploadFiles', id, rel, paths),
+  openFolder: (id, rel) => call('openFolder', id, rel),
+  listBackups: id => call('listBackups', id),
+  createBackup: id => call('createBackup', id),
+  restoreBackup: (id, name) => call('restoreBackup', id, name),
+  deleteBackup: (id, name) => call('deleteBackup', id, name),
+  listWorlds: id => call('listWorlds', id),
+  deleteWorld: (id, name) => call('deleteWorld', id, name),
+  getLists: id => call('getLists', id),
+  listAction: (id, kind, action, name) => call('listAction', id, kind, action, name),
+  getSchedules: () => call('getSchedules'),
+  saveSchedule: s => call('saveSchedule', s),
+  deleteSchedule: id => call('deleteSchedule', id),
+  setNetworkMember: (id, m) => call('setNetworkMember', id, m),
+  startNetwork: () => call('startNetwork'),
+  stopNetwork: () => call('stopNetwork'),
+  updateNetwork: cfg => call('updateNetwork', cfg),
+  saveSettings: s => call('saveSettings', s),
+  getBackground: () => call('getBackground'),
+  copyText: text => call('copyText', text),
+  openExternal: url => call('openExternal', url),
+  pickFiles: () => call('pickFiles'),
+  pickBackground: () => call('pickBackground'),
+  pathForFile: file => { try { return webUtils.getPathForFile(file); } catch { return file.path || ''; } },
+  onEvent: cb => ipcRenderer.on('esmc-event', (_e, ev) => cb(ev)),
+});
